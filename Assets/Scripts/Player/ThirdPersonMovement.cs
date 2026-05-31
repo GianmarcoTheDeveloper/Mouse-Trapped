@@ -40,6 +40,7 @@ public class ThirdPersonMovement : MonoBehaviour
 
     private void Start()
     {
+        EnableFreeCamera();
         targetLockOnAction.action.performed += LockOn;
         Cursor.lockState = CursorLockMode.Locked;
 
