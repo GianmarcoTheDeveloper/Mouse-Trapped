@@ -4,22 +4,24 @@ using UnityEngine.InputSystem.XR.Haptics;
 
 public enum EnemyState
 {
-
     Patrol,
     Attack,
     Guard,
     Chase,
-    Dead
+    Dead,
+    Idle
 
 }
 
 public class EnemyStateMachine
 {
-    public EnemyState currentState = EnemyState.Patrol;
+    public EnemyState currentState {  get; private set; }
     
 
-    public void TrySetState(EnemyState state)
+    public void SetState(EnemyState newState)
     {
-       currentState = state;
+        if (currentState == newState) return;
+
+       currentState = newState;
     }
 }

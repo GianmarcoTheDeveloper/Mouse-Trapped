@@ -4,5 +4,5 @@ public interface IDamageable
 {
     int health { get; set; }
 
-    void Damage(int damage);
+    void TakeDamage(int damage);
 }

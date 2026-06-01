@@ -1,10 +1,13 @@
+using System.Collections;
 using UnityEngine;
 
 public class BaseEnemy : MonoBehaviour,IDamageable
 {
-    protected EnemyData enemyStats;
+    public EnemyData enemyStats {  get; private set; }
     public EnemyStateMachine stateMachine {  get; private set; }
     public int health {  get; set; }
+
+    
 
     private void Awake()
     {
@@ -18,18 +21,45 @@ public class BaseEnemy : MonoBehaviour,IDamageable
     }
 
 
-    public void Damage(int damage)
+    public void TakeDamage(int damage)
     {
         health -= damage;
     }
 
-    protected virtual void Attack()
+    /// <summary>
+    /// returns true if at a patrol point (Functionalities not set up yet, just prepared for later on
+    /// </summary>
+    /// <returns></returns>
+    public virtual bool Patrol()
+    {
+        return false;
+    }
+
+    public virtual void Attack()
     {
 
     }
 
-    protected virtual void Guard()
+    public virtual void Guard()
     {
+
+    }
+
+    public virtual void Chase()
+    {
+
+    }
+
+
+    public virtual void Death()
+    {
+
+    }
+    public virtual IEnumerator Idle()
+    {
+        //begin idle animatio
+
+        yield return new WaitForSeconds(1); //replace with idle animation wait time
 
     }
 }
