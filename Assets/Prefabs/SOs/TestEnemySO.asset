@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f270cf9f84f453b49aba4bc46b63cba8, type: 3}
   m_Name: TestEnemySO
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  maxHealth: 0
+  maxHealth: 20
   damage: 0
   moveSpeed: 0
+  canPatrol: 1
+  canGuard: 1
+  defaultState: 0

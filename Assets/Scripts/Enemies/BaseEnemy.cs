@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(EnemyAI))]
+
 public class BaseEnemy : MonoBehaviour,IDamageable
 {
     public EnemyData enemyStats {  get; private set; }
@@ -58,7 +60,7 @@ public class BaseEnemy : MonoBehaviour,IDamageable
     public virtual IEnumerator Idle()
     {
         //begin idle animatio
-
+        
         yield return new WaitForSeconds(1); //replace with idle animation wait time
 
     }

@@ -16,6 +16,7 @@ public class EnemyAI : MonoBehaviour
         perception = GetComponentInChildren<EnemyPerception>();
         combatSense = GetComponentInChildren<EnemyCombat>();
         enemy = GetComponent<BaseEnemy>();
+        isDead = false;
     }
 
     private void Update()
@@ -69,7 +70,7 @@ public class EnemyAI : MonoBehaviour
 
     private void OnStateChanged(EnemyState newState)
     {
-       
+       Debug.Log("Enemy is currently: "+newState.ToString());
 
         switch (newState)
         {   
@@ -100,6 +101,10 @@ public class EnemyAI : MonoBehaviour
         {
             enemy.stateMachine.SetState(EnemyState.Chase);
         }
+        else
+        {
+            enemy.stateMachine.SetState(EnemyState.Attack);
+        }
     }
     private void HandleAttack()
     {
@@ -116,6 +121,7 @@ public class EnemyAI : MonoBehaviour
     {
         //Think of logic for WHEN an enemy should guard
         //(Maybe raycast to check when player is in attack state?)
+        
         enemy.Guard();
     }
 
