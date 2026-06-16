@@ -1,5 +1,7 @@
+using NUnit.Framework;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 [RequireComponent(typeof(EnemyAI))]
 
@@ -9,7 +11,9 @@ public class BaseEnemy : MonoBehaviour,IDamageable
     public EnemyStateMachine stateMachine {  get; private set; }
     public int health {  get; set; }
 
-    
+    [SerializeField] protected NavMeshAgent agent;
+
+    public bool isIdling;
 
     private void Awake()
     {
@@ -28,14 +32,6 @@ public class BaseEnemy : MonoBehaviour,IDamageable
         health -= damage;
     }
 
-    /// <summary>
-    /// returns true if at a patrol point (Functionalities not set up yet, just prepared for later on
-    /// </summary>
-    /// <returns></returns>
-    public virtual bool Patrol()
-    {
-        return false;
-    }
 
     public virtual void Attack()
     {
@@ -59,9 +55,9 @@ public class BaseEnemy : MonoBehaviour,IDamageable
     }
     public virtual IEnumerator Idle()
     {
-        //begin idle animatio
+        //begin idle animation
         
-        yield return new WaitForSeconds(1); //replace with idle animation wait time
+        yield return new WaitForSeconds(0); //replace with idle animation wait time
 
     }
 }

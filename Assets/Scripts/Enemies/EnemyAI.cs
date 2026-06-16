@@ -7,6 +7,7 @@ public class EnemyAI : MonoBehaviour
     private EnemyPerception perception;
     private EnemyCombat combatSense;
     private BaseEnemy enemy;
+    private IPatroller patroller;
     private EnemyState lastState;
 
     private Coroutine idleCoroutine;
@@ -17,6 +18,9 @@ public class EnemyAI : MonoBehaviour
         combatSense = GetComponentInChildren<EnemyCombat>();
         enemy = GetComponent<BaseEnemy>();
         isDead = false;
+
+
+       patroller = enemy.GetComponent<IPatroller>();
     }
 
     private void Update()
@@ -90,9 +94,9 @@ public class EnemyAI : MonoBehaviour
 
     private void HandlePatrol()
     {
-        if (enemy.enemyStats.canPatrol && !perception.canSeeTarget)
+        if (patroller != null && !perception.canSeeTarget)
         {
-            if (enemy.Patrol())
+            if (patroller.Patrol())
             {
                 enemy.stateMachine.SetState(EnemyState.Idle);
             }
@@ -165,6 +169,10 @@ public class EnemyAI : MonoBehaviour
         {
             enemy.stateMachine.SetState(EnemyState.Chase);
             return;
+        }
+        else if (!enemy.isIdling)
+        {
+            enemy.stateMachine.SetState(EnemyState.Patrol);
         }
 
     }

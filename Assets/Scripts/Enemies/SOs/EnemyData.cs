@@ -10,7 +10,6 @@ public class EnemyData : ScriptableObject
 
 
     [Header("Functionality")]
-    [SerializeField] public bool canPatrol;
     [SerializeField] public bool canGuard;
     [SerializeField] public EnemyState defaultState;
 }
