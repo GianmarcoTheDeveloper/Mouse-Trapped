@@ -7,8 +7,15 @@ public class ThirdPersonPlayerController : MonoBehaviour, IDamageable
 
     public int health { get; set; }
 
+
+
+
+
     public void TakeDamage(int damage)
     {
         
     }
+
+
+
 }
